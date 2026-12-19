@@ -1,0 +1,8 @@
+{
+  "must_have_skills": 0.30,
+  "nice_to_have_skills": 0.10,
+  "experience_fit": 0.15,
+  "education_fit": 0.05,
+  "semantic_relevance": 0.25,
+  "title_fit": 0.15
+}

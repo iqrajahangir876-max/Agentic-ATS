@@ -1,0 +1,72 @@
+[
+ {
+  "key": "backend_python",
+  "title": "Senior Backend Engineer (Python)",
+  "seed_role": "backend",
+  "location": "Lahore, Pakistan",
+  "description": "About the role\nWe are looking for a Senior Backend Engineer to build the APIs behind our payments platform.\n\nRequirements\n- 5+ years of professional experience building backend systems\n- Strong Python and Django\n- PostgreSQL and SQL query optimisation\n- Designing REST APIs\n- Docker in production\n\nNice to have\n- Redis, Celery or Kafka\n- AWS\n- Kubernetes\n\nBachelor's degree in Computer Science or a related field."
+ },
+ {
+  "key": "frontend_react",
+  "title": "Frontend Engineer (React)",
+  "seed_role": "frontend",
+  "location": "Remote",
+  "description": "The role\nBuild fast, accessible interfaces for our analytics dashboard.\n\nMust have\n- 3+ years of experience with React and TypeScript\n- Solid JavaScript, HTML and CSS\n- State management with Redux\n\nNice to have\n- Next.js\n- Tailwind CSS\n- Jest or Cypress testing\n- Figma collaboration with designers\n\nBachelor's degree or equivalent experience."
+ },
+ {
+  "key": "data_scientist",
+  "title": "Data Scientist",
+  "seed_role": "data_science",
+  "location": "Berlin, Germany",
+  "description": "About us\nWe use data to fight customer churn.\n\nRequirements\n- 3+ years of experience in data science\n- Python, Pandas and scikit-learn\n- Machine Learning model development\n- Statistics and A/B testing\n- SQL\n\nPreferred\n- Deep Learning with PyTorch or TensorFlow\n- NLP experience\n- Tableau or other data visualization tools\n\nMaster's degree in a quantitative field."
+ },
+ {
+  "key": "devops",
+  "title": "DevOps Engineer",
+  "seed_role": "devops",
+  "location": "Dubai, UAE",
+  "description": "What you'll do\nOwn our cloud platform and deployment pipelines.\n\nRequirements\n- 4+ years of experience\n- AWS\n- Kubernetes and Docker\n- Terraform\n- CI/CD pipelines\n- Linux administration\n\nNice to have\n- Prometheus and Grafana\n- Helm\n- Ansible\n\nBachelor's degree in Computer Engineering or similar."
+ },
+ {
+  "key": "mobile_flutter",
+  "title": "Mobile Developer (Flutter)",
+  "seed_role": "mobile",
+  "location": "Karachi, Pakistan",
+  "description": "The role\nBuild our customer app for Android and iOS.\n\nMust have\n- 2+ years of experience\n- Flutter and Dart\n- Firebase\n- Publishing apps on Android\n\nNice to have\n- Kotlin\n- iOS / Swift\n- CI/CD for mobile\n\nBachelor's degree in Computer Science."
+ },
+ {
+  "key": "qa_automation",
+  "title": "QA Automation Engineer",
+  "seed_role": "qa",
+  "location": "Islamabad, Pakistan",
+  "description": "Responsibilities\nOwn test automation for our web platform.\n\nRequirements\n- 3+ years of experience in QA\n- Test Automation frameworks\n- Selenium or Cypress\n- API Testing\n- Agile teams and Jira\n\nNice to have\n- Python or Java\n- Performance Testing\n- CI/CD integration\n\nBachelor's degree."
+ },
+ {
+  "key": "product_manager",
+  "title": "Product Manager",
+  "seed_role": "product",
+  "location": "London, UK",
+  "description": "About the role\nLead a cross-functional squad building our B2B onboarding.\n\nRequirements\n- 4+ years of experience in product\n- Product Management and Roadmapping\n- User Research\n- Stakeholder Management\n- Agile delivery\n\nNice to have\n- SQL and data analysis\n- Figma\n- A/B testing\n\nBachelor's degree."
+ },
+ {
+  "key": "data_engineer",
+  "title": "Data Engineer",
+  "seed_role": "data_engineering",
+  "location": "Amsterdam, Netherlands",
+  "description": "What you'll do\nBuild reliable data pipelines for analytics and ML.\n\nRequirements\n- 3+ years of experience\n- Python and SQL\n- Spark\n- Airflow\n- Kafka\n\nNice to have\n- Snowflake or BigQuery\n- dbt\n- AWS\n\nBachelor's degree in Computer Science."
+ },
+ {
+  "key": "backend_java",
+  "title": "Java Backend Developer",
+  "seed_role": "backend",
+  "location": "Toronto, Canada",
+  "description": "The role\nBuild microservices for our logistics platform.\n\nRequirements\n- 3+ years of experience\n- Java and Spring Boot\n- Microservices architecture\n- REST APIs\n- SQL databases\n\nNice to have\n- Kafka\n- Docker and Kubernetes\n- AWS\n\nBachelor's degree in Computer Science."
+ },
+ {
+  "key": "fullstack_node",
+  "title": "Full-Stack Developer (Node.js + React)",
+  "seed_role": "frontend",
+  "location": "Remote",
+  "description": "About the role\nShip features end to end across our web app.\n\nRequirements\n- 3+ years of experience\n- Node.js and Express\n- React\n- JavaScript and TypeScript\n- MongoDB or PostgreSQL\n\nNice to have\n- GraphQL\n- Docker\n- AWS\n\nBachelor's degree or equivalent experience."
+ }
+]

@@ -1,0 +1,21 @@
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# node
+node_modules/
+frontend/dist/
+# data / runtime
+*.db
+*.db-journal
+backend/data/uploads/
+backend/data/index/
+backend/data/runtime/
+# model caches
+.cache/
+hf_cache/
+*.faiss
