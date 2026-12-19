@@ -45,6 +45,13 @@ async def lifespan(app: FastAPI):
             dense.embed(["warm up"], is_query=True)
             reranker.rerank("warm up", ["warm up"])
             index_manager.get()
+            from .agents import llm
+
+            if llm.llm_active():  # one tiny probe so the UI shows the real LLM status from the start
+                try:
+                    llm.chat("Reply with JSON only.", 'Return {"ok": true}', max_tokens=10, retries=1)
+                except Exception:
+                    pass
         except Exception as exc:  # pragma: no cover
             log.warning("warm-up failed: %s", exc)
 
@@ -83,4 +90,8 @@ for r in (auth.router, jobs.router, candidates.router, rankings.router, pipeline
 def health():
     from .agents import llm
 
-    return {"status": "ok", "llm_active": llm.llm_active(), "judge": llm.active_judge_id()}
+    st = llm.status()
+    active = llm.llm_active()
+    degraded = active and bool(st["last_error"])
+    return {"status": "ok", "llm_active": active, "judge": llm.active_judge_id(), "llm_degraded": degraded,
+            "llm_last_error": st["last_error"]}

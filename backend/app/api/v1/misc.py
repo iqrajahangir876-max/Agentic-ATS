@@ -166,11 +166,8 @@ def dashboard(db: Session = Depends(get_db), user: User = Depends(get_current_us
     for s in scores:
         bins[min(9, int(s // 10))] += 1
     stage_counts = dict(db.query(Application.stage, func.count()).group_by(Application.stage).all())
-    funnel_order = ["applied", "screening", "shortlisted", "interview", "offer"]
-    # funnel = candidates that reached at least this stage
-    cum = []
-    for i, st in enumerate(funnel_order):
-        cum.append({"stage": st, "count": sum(stage_counts.get(s, 0) for s in funnel_order[i:])})
+    order = ["applied", "screening", "shortlisted", "interview", "offer", "rejected"]
+    cum = [{"stage": st, "count": stage_counts.get(st, 0)} for st in order]
     latency = [{"model": m["id"], "p50": m["p50_latency_ms"], "p95": m["p95_latency_ms"]}
                for m in models_registry.list_models() if m["p95_latency_ms"] is not None]
     recent = db.query(AuditLog).order_by(AuditLog.id.desc()).limit(12).all()
