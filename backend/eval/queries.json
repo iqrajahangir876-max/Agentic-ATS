@@ -1,0 +1,242 @@
+[
+ {
+  "query_id": "backend_python",
+  "title": "Senior Backend Engineer (Python)",
+  "structured": {
+   "title": "Senior Backend Engineer (Python)",
+   "must_have": [
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "SQL",
+    "REST APIs",
+    "Docker"
+   ],
+   "nice_to_have": [
+    "Redis",
+    "Kafka",
+    "AWS",
+    "Kubernetes"
+   ],
+   "min_years": 5,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Senior Backend Engineer (Python). Required: Python, Django, PostgreSQL, SQL, REST APIs, Docker. Nice to have: Redis, Kafka, AWS, Kubernetes. 5+ years experience"
+ },
+ {
+  "query_id": "frontend_react",
+  "title": "Frontend Engineer (React)",
+  "structured": {
+   "title": "Frontend Engineer (React)",
+   "must_have": [
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Redux"
+   ],
+   "nice_to_have": [
+    "Next.js",
+    "Tailwind CSS",
+    "Jest / Cypress",
+    "Figma"
+   ],
+   "min_years": 3,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Frontend Engineer (React). Required: React, TypeScript, JavaScript, HTML, CSS, Redux. Nice to have: Next.js, Tailwind CSS, Jest / Cypress, Figma. 3+ years experience"
+ },
+ {
+  "query_id": "data_scientist",
+  "title": "Data Scientist",
+  "structured": {
+   "title": "Data Scientist",
+   "must_have": [
+    "Python",
+    "Pandas",
+    "scikit-learn",
+    "Machine Learning",
+    "Statistics",
+    "SQL"
+   ],
+   "nice_to_have": [
+    "Deep Learning / PyTorch / TensorFlow",
+    "Natural Language Processing",
+    "Tableau / Data Visualization"
+   ],
+   "min_years": 3,
+   "education": "Master",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Data Scientist. Required: Python, Pandas, scikit-learn, Machine Learning, Statistics, SQL. Nice to have: Deep Learning / PyTorch / TensorFlow, Natural Language Processing, Tableau / Data Visualization. 3+ years experience"
+ },
+ {
+  "query_id": "devops",
+  "title": "DevOps Engineer",
+  "structured": {
+   "title": "DevOps Engineer",
+   "must_have": [
+    "AWS",
+    "Kubernetes",
+    "Docker",
+    "Terraform",
+    "CI/CD",
+    "Linux"
+   ],
+   "nice_to_have": [
+    "Prometheus",
+    "Grafana",
+    "Helm",
+    "Ansible"
+   ],
+   "min_years": 4,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "DevOps Engineer. Required: AWS, Kubernetes, Docker, Terraform, CI/CD, Linux. Nice to have: Prometheus, Grafana, Helm, Ansible. 4+ years experience"
+ },
+ {
+  "query_id": "mobile_flutter",
+  "title": "Mobile Developer (Flutter)",
+  "structured": {
+   "title": "Mobile Developer (Flutter)",
+   "must_have": [
+    "Flutter",
+    "Dart",
+    "Firebase",
+    "Android"
+   ],
+   "nice_to_have": [
+    "Kotlin",
+    "iOS",
+    "Swift",
+    "CI/CD"
+   ],
+   "min_years": 2,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Mobile Developer (Flutter). Required: Flutter, Dart, Firebase, Android. Nice to have: Kotlin, iOS, Swift, CI/CD. 2+ years experience"
+ },
+ {
+  "query_id": "qa_automation",
+  "title": "QA Automation Engineer",
+  "structured": {
+   "title": "QA Automation Engineer",
+   "must_have": [
+    "Test Automation",
+    "Selenium / Cypress",
+    "API Testing",
+    "Agile",
+    "Jira"
+   ],
+   "nice_to_have": [
+    "Python / Java",
+    "Performance Testing",
+    "CI/CD"
+   ],
+   "min_years": 3,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "QA Automation Engineer. Required: Test Automation, Selenium / Cypress, API Testing, Agile, Jira. Nice to have: Python / Java, Performance Testing, CI/CD. 3+ years experience"
+ },
+ {
+  "query_id": "product_manager",
+  "title": "Product Manager",
+  "structured": {
+   "title": "Product Manager",
+   "must_have": [
+    "Product Management",
+    "Roadmapping",
+    "User Research",
+    "Stakeholder Management",
+    "Agile"
+   ],
+   "nice_to_have": [
+    "SQL",
+    "Data Analysis",
+    "Figma",
+    "Statistics"
+   ],
+   "min_years": 4,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Product Manager. Required: Product Management, Roadmapping, User Research, Stakeholder Management, Agile. Nice to have: SQL, Data Analysis, Figma, Statistics. 4+ years experience"
+ },
+ {
+  "query_id": "data_engineer",
+  "title": "Data Engineer",
+  "structured": {
+   "title": "Data Engineer",
+   "must_have": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "Kafka"
+   ],
+   "nice_to_have": [
+    "Snowflake / BigQuery",
+    "dbt",
+    "AWS"
+   ],
+   "min_years": 3,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Data Engineer. Required: Python, SQL, Spark, Airflow, Kafka. Nice to have: Snowflake / BigQuery, dbt, AWS. 3+ years experience"
+ },
+ {
+  "query_id": "backend_java",
+  "title": "Java Backend Developer",
+  "structured": {
+   "title": "Java Backend Developer",
+   "must_have": [
+    "Java",
+    "Spring Boot",
+    "Microservices",
+    "REST APIs",
+    "SQL"
+   ],
+   "nice_to_have": [
+    "Kafka",
+    "Docker",
+    "Kubernetes",
+    "AWS"
+   ],
+   "min_years": 3,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Java Backend Developer. Required: Java, Spring Boot, Microservices, REST APIs, SQL. Nice to have: Kafka, Docker, Kubernetes, AWS. 3+ years experience"
+ },
+ {
+  "query_id": "fullstack_node",
+  "title": "Full-Stack Developer (Node.js + React)",
+  "structured": {
+   "title": "Full-Stack Developer (Node.js + React)",
+   "must_have": [
+    "Node.js",
+    "Express",
+    "React",
+    "JavaScript",
+    "TypeScript",
+    "MongoDB / PostgreSQL"
+   ],
+   "nice_to_have": [
+    "GraphQL",
+    "Docker",
+    "AWS"
+   ],
+   "min_years": 3,
+   "education": "Bachelor",
+   "extractor": "rule-based-jd-extractor-v1"
+  },
+  "query": "Full-Stack Developer (Node.js + React). Required: Node.js, Express, React, JavaScript, TypeScript, MongoDB / PostgreSQL. Nice to have: GraphQL, Docker, AWS. 3+ years experience"
+ }
+]

@@ -10,6 +10,7 @@ const tooltipStyle = { background: "rgba(30,16,48,.95)", border: "1px solid rgba
 const METRICS = [
   { key: "ndcg10", label: "nDCG@10", color: "#8b5cf6" },
   { key: "mrr", label: "MRR", color: "#ec4899" },
+  { key: "recall10", label: "Recall@10", color: "#fb7185" },
   { key: "recall50", label: "Recall@50", color: "#f59e0b" },
 ];
 const VARIANT_LABEL: Record<string, string> = { bm25: "BM25", dense: "Dense", hybrid: "Hybrid (RRF)", hybrid_rerank: "Hybrid + rerank", full_system: "Full system (scored)" };
@@ -62,7 +63,7 @@ function Results() {
       )}
       <Card>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">Ablation: metric per variant (bars = mean, whiskers = 95% bootstrap CI)</h2>
+          <h2 className="font-semibold">Ablation: metric per variant (bars = mean, whiskers = 95% bootstrap CI; y-axis starts at 0.5)</h2>
           <span className="text-xs text-white/45">{data.n_queries} queries · labels: {data.qrels_source} · {new Date(data.generated_at).toLocaleString()}</span>
         </div>
         <div className="h-80">
@@ -70,7 +71,7 @@ function Results() {
             <BarChart data={chart} margin={{ top: 10 }}>
               <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
               <XAxis dataKey="variant" stroke="rgba(255,255,255,.55)" fontSize={11} />
-              <YAxis domain={[0, 1]} stroke="rgba(255,255,255,.5)" fontSize={11} />
+              <YAxis domain={[0.5, 1]} allowDataOverflow stroke="rgba(255,255,255,.5)" fontSize={11} />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,.05)" }} />
               <Legend />
               {METRICS.map((m) => (
@@ -103,12 +104,12 @@ function Results() {
         <Card>
           <h2 className="mb-3 font-semibold">Paired significance vs BM25 (nDCG@10)</h2>
           <ul className="space-y-2 text-sm">
-            {data.significance.map((s: any) => (
+            {data.significance.filter((s: any) => s.metric === "ndcg10").map((s: any) => (
               <li key={s.variant + s.metric} className="flex flex-wrap items-center gap-2 rounded-xl bg-white/5 px-3 py-2">
                 <span className="font-medium">{VARIANT_LABEL[s.variant] ?? s.variant}</span>
                 <span className={cx("font-mono text-xs", s.mean_diff >= 0 ? "text-emerald-300" : "text-rose-300")}>Δ {s.mean_diff >= 0 ? "+" : ""}{s.mean_diff.toFixed(3)}</span>
                 <span className="text-xs text-white/50">bootstrap p={s.p_bootstrap.toFixed(3)} · Wilcoxon p={s.p_wilcoxon == null ? "n/a" : s.p_wilcoxon.toFixed(3)}</span>
-                <Badge tone={s.significant ? "match" : "neutral"} className="ml-auto">{s.significant ? "significant (p<0.05)" : "not significant"}</Badge>
+                <Badge tone={!s.significant ? "neutral" : s.mean_diff >= 0 ? "match" : "gap"} className="ml-auto">{!s.significant ? "not significant" : s.mean_diff >= 0 ? "significantly better (p<0.05)" : "significantly worse (p<0.05)"}</Badge>
               </li>
             ))}
           </ul>
@@ -121,11 +122,25 @@ function Results() {
             <div className="rounded-xl bg-white/5 p-3">
               <p className="text-white/50">Latency & cost</p>
               <p className="mt-1 text-lg font-bold">p95 {(data.latency.p95_ms / 1000).toFixed(2)} s</p>
-              <p className="text-white/45">${data.cost.per_1000_rankings_usd.toFixed(2)} / 1,000 rankings ({data.cost.mode})</p>
+              <p className="text-white/45">${data.cost.per_1000_rankings_usd.toFixed(2)} / 1,000 rankings ({data.cost.mode}); ≈ ${data.cost.llm_mode_estimate_per_1000_usd} with LLM judge</p>
             </div>
           </div>
         </Card>
       </div>
+
+      <Card>
+        <h2 className="mb-3 font-semibold">Stage by stage (nDCG@10 change) — honest view of where each stage helps or hurts</h2>
+        <div className="grid gap-3 md:grid-cols-3">
+          {data.stage_comparisons.map((s: any) => (
+            <div key={s.variant} className={cx("rounded-xl border p-3 text-sm", s.mean_diff >= 0 ? "border-emerald-400/25 bg-emerald-500/5" : "border-rose-400/25 bg-rose-500/5")}>
+              <p className="text-white/60">{VARIANT_LABEL[s.vs]} → {VARIANT_LABEL[s.variant]}</p>
+              <p className={cx("mt-1 text-xl font-bold", s.mean_diff >= 0 ? "text-emerald-300" : "text-rose-300")}>{s.mean_diff >= 0 ? "+" : ""}{s.mean_diff.toFixed(3)}</p>
+              <p className="text-xs text-white/45">95% CI [{s.ci_diff[0].toFixed(3)}, {s.ci_diff[1].toFixed(3)}] · p={s.p_bootstrap.toFixed(3)}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-white/45">MRR is 1.0 for every variant (a relevant resume is always ranked first) and Recall@50 is saturated because the corpus has only 50 resumes — nDCG@10 and Recall@10 are the informative metrics here.</p>
+      </Card>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">

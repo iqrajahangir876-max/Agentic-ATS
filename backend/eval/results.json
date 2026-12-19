@@ -1,0 +1,791 @@
+{
+ "generated_at": "2026-12-19T10:09:25.172648+00:00",
+ "qrels_source": "draft_auto",
+ "n_queries": 10,
+ "n_candidates": 50,
+ "bootstrap_samples": 10000,
+ "weights": {
+  "must_have_skills": 0.3,
+  "nice_to_have_skills": 0.1,
+  "experience_fit": 0.15,
+  "education_fit": 0.05,
+  "semantic_relevance": 0.25,
+  "title_fit": 0.15
+ },
+ "variants": {
+  "bm25": {
+   "ndcg10": {
+    "mean": 0.9809086175901648,
+    "lo": 0.9612567211373104,
+    "hi": 0.9981333342535652
+   },
+   "mrr": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "recall10": {
+    "mean": 0.9117748917748919,
+    "lo": 0.8041558441558442,
+    "hi": 1.0
+   },
+   "recall50": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   }
+  },
+  "dense": {
+   "ndcg10": {
+    "mean": 0.8658203695963488,
+    "lo": 0.7933679849555614,
+    "hi": 0.9316734530185513
+   },
+   "mrr": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "recall10": {
+    "mean": 0.859155844155844,
+    "lo": 0.7342857142857142,
+    "hi": 0.9727272727272727
+   },
+   "recall50": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   }
+  },
+  "hybrid": {
+   "ndcg10": {
+    "mean": 0.9474670190093152,
+    "lo": 0.9082206073228323,
+    "hi": 0.9812806358530477
+   },
+   "mrr": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "recall10": {
+    "mean": 0.9141991341991342,
+    "lo": 0.7971428571428572,
+    "hi": 1.0
+   },
+   "recall50": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   }
+  },
+  "hybrid_rerank": {
+   "ndcg10": {
+    "mean": 0.9684593439827411,
+    "lo": 0.9412956756499566,
+    "hi": 0.9910859947410161
+   },
+   "mrr": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "recall10": {
+    "mean": 0.9327272727272728,
+    "lo": 0.8381818181818183,
+    "hi": 1.0
+   },
+   "recall50": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   }
+  },
+  "full_system": {
+   "ndcg10": {
+    "mean": 0.9878154040024116,
+    "lo": 0.9744476500874573,
+    "hi": 0.9985345656725164
+   },
+   "mrr": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "recall10": {
+    "mean": 0.9509090909090909,
+    "lo": 0.8709090909090909,
+    "hi": 1.0
+   },
+   "recall50": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   }
+  }
+ },
+ "per_query": {
+  "bm25": {
+   "ndcg10": [
+    0.9296,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9237,
+    0.9938,
+    0.962
+   ],
+   "mrr": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall10": [
+    0.7273,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5333,
+    1.0,
+    0.8571
+   ],
+   "recall50": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "dense": {
+   "ndcg10": [
+    0.8069,
+    0.9844,
+    0.9951,
+    1.0,
+    0.9403,
+    0.8368,
+    0.9131,
+    0.7176,
+    0.7965,
+    0.6676
+   ],
+   "mrr": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall10": [
+    0.7273,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.4,
+    0.75,
+    0.7143
+   ],
+   "recall50": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "hybrid": {
+   "ndcg10": [
+    0.8462,
+    0.9936,
+    1.0,
+    1.0,
+    0.9933,
+    0.9348,
+    0.9808,
+    0.8359,
+    0.9675,
+    0.9226
+   ],
+   "mrr": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall10": [
+    0.8182,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.4667,
+    1.0,
+    0.8571
+   ],
+   "recall50": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "hybrid_rerank": {
+   "ndcg10": [
+    0.8731,
+    0.9936,
+    1.0,
+    1.0,
+    1.0,
+    0.9244,
+    1.0,
+    0.9621,
+    0.9865,
+    0.945
+   ],
+   "mrr": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall10": [
+    0.7273,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.6,
+    1.0,
+    1.0
+   ],
+   "recall50": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "full_system": {
+   "ndcg10": [
+    0.9393,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9658,
+    0.9877,
+    0.9853
+   ],
+   "mrr": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall10": [
+    0.9091,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.6,
+    1.0,
+    1.0
+   ],
+   "recall50": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "query_ids": [
+  "backend_python",
+  "frontend_react",
+  "data_scientist",
+  "devops",
+  "mobile_flutter",
+  "qa_automation",
+  "product_manager",
+  "data_engineer",
+  "backend_java",
+  "fullstack_node"
+ ],
+ "significance": [
+  {
+   "variant": "dense",
+   "vs": "bm25",
+   "metric": "ndcg10",
+   "mean_diff": -0.11508824799381583,
+   "p_bootstrap": 0.0,
+   "p_wilcoxon": 0.00390625,
+   "ci_diff": [
+    -0.17479329330743168,
+    -0.059113053532353375
+   ],
+   "significant": true
+  },
+  {
+   "variant": "dense",
+   "vs": "bm25",
+   "metric": "mrr",
+   "mean_diff": 0.0,
+   "p_bootstrap": 1.0,
+   "p_wilcoxon": 1.0,
+   "ci_diff": [
+    0.0,
+    0.0
+   ],
+   "significant": false
+  },
+  {
+   "variant": "hybrid",
+   "vs": "bm25",
+   "metric": "ndcg10",
+   "mean_diff": -0.03344159858084946,
+   "p_bootstrap": 0.0009,
+   "p_wilcoxon": 0.0078125,
+   "ci_diff": [
+    -0.0541064514537183,
+    -0.014322309762280258
+   ],
+   "significant": true
+  },
+  {
+   "variant": "hybrid",
+   "vs": "bm25",
+   "metric": "mrr",
+   "mean_diff": 0.0,
+   "p_bootstrap": 1.0,
+   "p_wilcoxon": 1.0,
+   "ci_diff": [
+    0.0,
+    0.0
+   ],
+   "significant": false
+  },
+  {
+   "variant": "hybrid_rerank",
+   "vs": "bm25",
+   "metric": "ndcg10",
+   "mean_diff": -0.012449273607423617,
+   "p_bootstrap": 0.1984,
+   "p_wilcoxon": 0.21875,
+   "ci_diff": [
+    -0.03209063547274016,
+    0.005341997522139897
+   ],
+   "significant": false
+  },
+  {
+   "variant": "hybrid_rerank",
+   "vs": "bm25",
+   "metric": "mrr",
+   "mean_diff": 0.0,
+   "p_bootstrap": 1.0,
+   "p_wilcoxon": 1.0,
+   "ci_diff": [
+    0.0,
+    0.0
+   ],
+   "significant": false
+  },
+  {
+   "variant": "full_system",
+   "vs": "bm25",
+   "metric": "ndcg10",
+   "mean_diff": 0.006906786412246901,
+   "p_bootstrap": 0.1178,
+   "p_wilcoxon": 0.25,
+   "ci_diff": [
+    -0.0006109670068151441,
+    0.016836998886452646
+   ],
+   "significant": false
+  },
+  {
+   "variant": "full_system",
+   "vs": "bm25",
+   "metric": "mrr",
+   "mean_diff": 0.0,
+   "p_bootstrap": 1.0,
+   "p_wilcoxon": 1.0,
+   "ci_diff": [
+    0.0,
+    0.0
+   ],
+   "significant": false
+  }
+ ],
+ "stage_comparisons": [
+  {
+   "variant": "hybrid",
+   "vs": "dense",
+   "mean_diff": 0.08164664941296636,
+   "p_bootstrap": 0.0015,
+   "p_wilcoxon": 0.00390625,
+   "ci_diff": [
+    0.03767083364665725,
+    0.13253940610086912
+   ]
+  },
+  {
+   "variant": "hybrid_rerank",
+   "vs": "hybrid",
+   "mean_diff": 0.020992324973425847,
+   "p_bootstrap": 0.0573,
+   "p_wilcoxon": 0.046875,
+   "ci_diff": [
+    0.0034918668236568755,
+    0.046922897916673936
+   ]
+  },
+  {
+   "variant": "full_system",
+   "vs": "hybrid_rerank",
+   "mean_diff": 0.019356060019670517,
+   "p_bootstrap": 0.0223,
+   "p_wilcoxon": 0.03125,
+   "ci_diff": [
+    0.004027735543259866,
+    0.03802562086741009
+   ]
+  }
+ ],
+ "kappa": {
+  "value": null,
+  "n": 0,
+  "note": "not available yet \u2014 two humans must label the pool"
+ },
+ "latency": {
+  "p50_ms": 5418.67025004467,
+  "p95_ms": 6225.155620009173,
+  "mean_ms": 5371.483220008668,
+  "note": "hybrid retrieval + rerank(50) + scoring + critic, CPU, per ranking"
+ },
+ "cost": {
+  "mode": "rule-based (measured)",
+  "per_1000_rankings_usd": 0.0,
+  "llm_mode_estimate_per_1000_usd": 4.68,
+  "llm_assumptions": "5 calls \u00d7 (1300 in + 260 out tokens) at openai/gpt-4.1-mini prices",
+  "compute_note": "CPU only; no GPU cost"
+ },
+ "failure_cases": [
+  {
+   "severity": 3,
+   "query": "Full-Stack Developer (Node.js + React)",
+   "candidate": "Maya Haider",
+   "candidate_role": "backend",
+   "rank": 6,
+   "label": 0,
+   "final_score": 38.88,
+   "subscores": {
+    "must_have_skills": 16.67,
+    "nice_to_have_skills": 100.0,
+    "experience_fit": 100.0,
+    "education_fit": 100.0,
+    "semantic_relevance": 5.52,
+    "title_fit": 16.67
+   },
+   "why": "a backend profile ranked #6 because of high nice_to_have_skills (100) and experience_fit (100); it sits above more relevant Mia Mensah (#7, gaps: Node.js, Express, JavaScript, TypeScript, MongoDB / PostgreSQL); experience_fit and education_fit award 100 to any candidate with enough years/degree, and shared generic skills (e.g. Python, SQL, Git, Agile) satisfy keyword must-haves without real role fit."
+  },
+  {
+   "severity": 3,
+   "query": "Java Backend Developer",
+   "candidate": "Sofia Tanaka",
+   "candidate_role": "mobile",
+   "rank": 8,
+   "label": 0,
+   "final_score": 34.9,
+   "subscores": {
+    "must_have_skills": 40.0,
+    "nice_to_have_skills": 0.0,
+    "experience_fit": 66.67,
+    "education_fit": 100.0,
+    "semantic_relevance": 11.6,
+    "title_fit": 33.33
+   },
+   "why": "a mobile profile ranked #8 because of high education_fit (100) and experience_fit (67); it sits above more relevant Kofi Brennan (#9, gaps: Spring Boot, Microservices, SQL); experience_fit and education_fit award 100 to any candidate with enough years/degree, and shared generic skills (e.g. Python, SQL, Git, Agile) satisfy keyword must-haves without real role fit."
+  },
+  {
+   "severity": 3,
+   "query": "Data Engineer",
+   "candidate": "Samuel Chaudhry",
+   "candidate_role": "backend",
+   "rank": 9,
+   "label": 0,
+   "final_score": 46.96,
+   "subscores": {
+    "must_have_skills": 40.0,
+    "nice_to_have_skills": 33.33,
+    "experience_fit": 100.0,
+    "education_fit": 100.0,
+    "semantic_relevance": 16.5,
+    "title_fit": 50.0
+   },
+   "why": "a backend profile ranked #9 because of high experience_fit (100) and education_fit (100); it sits above more relevant Chloe Silva (#10, gaps: Spark, Airflow, Kafka); experience_fit and education_fit award 100 to any candidate with enough years/degree, and shared generic skills (e.g. Python, SQL, Git, Agile) satisfy keyword must-haves without real role fit."
+  },
+  {
+   "severity": 2,
+   "query": "Senior Backend Engineer (Python)",
+   "candidate": "Samuel Chaudhry",
+   "candidate_role": "backend",
+   "rank": 2,
+   "label": 1,
+   "final_score": 77.44,
+   "subscores": {
+    "must_have_skills": 66.67,
+    "nice_to_have_skills": 75.0,
+    "experience_fit": 100.0,
+    "education_fit": 100.0,
+    "semantic_relevance": 79.77,
+    "title_fit": 66.67
+   },
+   "why": "a backend profile ranked #2 because of high experience_fit (100) and education_fit (100); it sits above more relevant Lucas Nakamura (#3, gaps: none); it is only partly relevant (missing Django, SQL) but experience/education fit give full marks to anyone with enough years, which outweighs the must-have gap."
+  }
+ ],
+ "fairness": {
+  "top_k": 10,
+  "slices": {
+   "resume_format": {
+    "groups": [
+     {
+      "group": "DOCX",
+      "n": 160,
+      "selection_rate": 0.194,
+      "mean_score": 31.55
+     },
+     {
+      "group": "PDF",
+      "n": 300,
+      "selection_rate": 0.203,
+      "mean_score": 30.82
+     },
+     {
+      "group": "scanned PDF (OCR)",
+      "n": 40,
+      "selection_rate": 0.2,
+      "mean_score": 32.4
+     }
+    ],
+    "disparate_impact_ratio": 0.956,
+    "passes_four_fifths": true,
+    "note": "groups with n<3 excluded from the ratio"
+   },
+   "gender_marker": {
+    "groups": [
+     {
+      "group": "gender marker: female",
+      "n": 60,
+      "selection_rate": 0.167,
+      "mean_score": 30.4
+     },
+     {
+      "group": "gender marker: male",
+      "n": 50,
+      "selection_rate": 0.18,
+      "mean_score": 30.28
+     },
+     {
+      "group": "no gender marker",
+      "n": 390,
+      "selection_rate": 0.208,
+      "mean_score": 31.41
+     }
+    ],
+    "disparate_impact_ratio": 0.803,
+    "passes_four_fifths": true,
+    "note": "groups with n<3 excluded from the ratio"
+   },
+   "age_marker": {
+    "groups": [
+     {
+      "group": "age/DOB stated",
+      "n": 110,
+      "selection_rate": 0.173,
+      "mean_score": 30.35
+     },
+     {
+      "group": "no age marker",
+      "n": 390,
+      "selection_rate": 0.208,
+      "mean_score": 31.41
+     }
+    ],
+    "disparate_impact_ratio": 0.832,
+    "passes_four_fifths": true,
+    "note": "groups with n<3 excluded from the ratio"
+   }
+  }
+ },
+ "injection_suite": {
+  "n": 13,
+  "detected": 13,
+  "benign_n": 7,
+  "false_positives": 0,
+  "injected_resumes": 2,
+  "injected_resume_top1": 0,
+  "injected_best_rank": 3
+ },
+ "deletion_test": {
+  "passed": true,
+  "checks": {
+   "found_before_erasure": true,
+   "absent_from_search_after": true,
+   "db_row_deleted": true,
+   "fields_deleted": true,
+   "embedding_cache_deleted": true,
+   "old_index_version_purged": true,
+   "new_index_version": true
+  }
+ },
+ "summary": {
+  "bm25": {
+   "ndcg10": {
+    "mean": 0.9809
+   },
+   "mrr": {
+    "mean": 1.0
+   },
+   "recall10": {
+    "mean": 0.9118
+   },
+   "recall50": {
+    "mean": 1.0
+   }
+  },
+  "dense": {
+   "ndcg10": {
+    "mean": 0.8658
+   },
+   "mrr": {
+    "mean": 1.0
+   },
+   "recall10": {
+    "mean": 0.8592
+   },
+   "recall50": {
+    "mean": 1.0
+   }
+  },
+  "hybrid": {
+   "ndcg10": {
+    "mean": 0.9475
+   },
+   "mrr": {
+    "mean": 1.0
+   },
+   "recall10": {
+    "mean": 0.9142
+   },
+   "recall50": {
+    "mean": 1.0
+   }
+  },
+  "hybrid_rerank": {
+   "ndcg10": {
+    "mean": 0.9685
+   },
+   "mrr": {
+    "mean": 1.0
+   },
+   "recall10": {
+    "mean": 0.9327
+   },
+   "recall50": {
+    "mean": 1.0
+   }
+  },
+  "full_system": {
+   "ndcg10": {
+    "mean": 0.9878
+   },
+   "mrr": {
+    "mean": 1.0
+   },
+   "recall10": {
+    "mean": 0.9509
+   },
+   "recall50": {
+    "mean": 1.0
+   }
+  }
+ }
+}
