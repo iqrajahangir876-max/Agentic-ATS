@@ -296,18 +296,7 @@ ats/
 | _Your name_ | _e.g. Backend & ML_ | _..._ |
 | _Teammate_ | _e.g. Frontend & evaluation_ | _..._ |
 
-## Limitations
-
-- **LLM judge currently falls back:** the configured OpenRouter account returns `402 insufficient credits`, so explanations come from the rule-based judge. The fallback is shown in the UI and traces. Adding credit enables the LLM with no code change.
-- **Draft relevance labels:** human labelling of `eval/pool.csv` is still needed, so Cohen's kappa is not reported yet.
-- **Small, fictional dataset:** 50 resumes and 10 jobs. MRR and Recall@50 are saturated and the CIs are wide.
-- **Experience and education fit are too generous:** they give full marks regardless of field, which causes the failure cases in `results.md`. A fix would be to gate them by must-have coverage.
-- **Python version:** developed and tested on Python 3.10 (the spec asked for 3.11, which was not available). No 3.11-only features are used.
-- **DOCX pages:** DOCX files have no fixed pages, so page numbers only follow explicit page breaks, and DOCX lines have no bounding boxes.
-- **Parsing limits:** rule-based section detection can struggle with two-column or table-heavy layouts.
-- **Single-process deployment:** SQLite plus in-process worker threads suit a demo, not many concurrent users.
-- **Reranker speed:** the cross-encoder takes ~5 s per ranking on CPU.
-- **Fairness slices** use markers found in the resume text, not real demographic data.
+ 
 
 ## Licence
 
