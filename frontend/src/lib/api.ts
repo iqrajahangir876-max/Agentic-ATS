@@ -108,10 +108,10 @@ export const SUBSCORE_LABELS: Record<string, string> = {
   title_fit: "Title fit",
 };
 export const SUBSCORE_COLORS: Record<string, string> = {
-  must_have_skills: "#8b5cf6",
-  nice_to_have_skills: "#c084fc",
-  experience_fit: "#ec4899",
-  education_fit: "#fb7185",
-  semantic_relevance: "#f59e0b",
-  title_fit: "#fbbf24",
+  must_have_skills: "#7a4330",
+  nice_to_have_skills: "#a0522d",
+  experience_fit: "#f7931e",
+  education_fit: "#e4572e",
+  semantic_relevance: "#f2b630",
+  title_fit: "#d4a017",
 };

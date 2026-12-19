@@ -188,7 +188,7 @@ function CandidateDrawer({ id, onClose }: { id: number | null; onClose: () => vo
           )}
           <div>
             <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold"><FileText className="h-4 w-4" /> Parsed document ({c.parsed.pages?.length ?? 1} page{(c.parsed.pages?.length ?? 1) > 1 ? "s" : ""})</h3>
-            <div className="max-h-96 space-y-0.5 overflow-y-auto rounded-xl bg-black/25 p-4 font-mono text-xs leading-relaxed">
+            <div className="max-h-96 space-y-0.5 overflow-y-auto rounded-xl bg-[#6e3b2a]/[0.06] p-4 font-mono text-xs leading-relaxed">
               {c.parsed.lines?.map((l: any, i: number) => (
                 <div key={i} className="flex gap-3">
                   <span className="w-16 shrink-0 text-white/30">p{l.page} {l.section.slice(0, 4)}</span>

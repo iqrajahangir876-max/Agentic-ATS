@@ -147,11 +147,11 @@ function AgentStepper({ run }: { run: any }) {
                   className={cx(
                     "grid h-8 w-8 place-items-center rounded-full border text-[11px] font-bold",
                     done && "border-emerald-400/50 bg-emerald-500/20 text-emerald-200",
-                    active && "border-pink-400 bg-gradient-to-br from-violet-500 to-pink-500 text-white",
+                    active && "on-solid border-pink-400 bg-gradient-to-br from-violet-500 to-pink-500",
                     failed && "border-rose-400 bg-rose-500/30",
                     !done && !active && !failed && "border-white/15 bg-white/5 text-white/40",
                   )}
-                  animate={active ? { boxShadow: ["0 0 0 0 rgba(236,72,153,.6)", "0 0 0 10px rgba(236,72,153,0)"] } : {}}
+                  animate={active ? { boxShadow: ["0 0 0 0 rgba(247,147,30,.6)", "0 0 0 10px rgba(247,147,30,0)"] } : {}}
                   transition={{ repeat: Infinity, duration: 1.4 }}
                 >
                   {done ? <CheckCircle2 className="h-4 w-4" /> : active && run.status === "running" ? <Loader2 className="h-4 w-4 animate-spin" /> : i + 1}
@@ -437,7 +437,7 @@ function ExplanationDrawer({ cand, onClose }: { cand: any | null; onClose: () =>
               <li key={i} className="rounded-xl bg-white/5 p-3 text-sm">
                 {s.text}{" "}
                 {s.evidence_ids.map((id: string) => (
-                  <button key={id} onClick={() => setActive(id)} className={cx("ml-1 rounded-md px-1.5 py-0.5 font-mono text-[10px]", active === id ? "bg-pink-500 text-white" : "bg-violet-500/25 text-violet-200 hover:bg-violet-500/40")} aria-label={`Show evidence ${id}`}>
+                  <button key={id} onClick={() => setActive(id)} className={cx("ml-1 rounded-md px-1.5 py-0.5 font-mono text-[10px]", active === id ? "on-solid bg-pink-500" : "bg-violet-500/25 text-violet-200 hover:bg-violet-500/40")} aria-label={`Show evidence ${id}`}>
                     {id}
                   </button>
                 ))}
@@ -475,7 +475,7 @@ function ExplanationDrawer({ cand, onClose }: { cand: any | null; onClose: () =>
             <h3 className="text-sm font-semibold">Resume (evidence highlighted)</h3>
             <button onClick={() => openAuthedFile(`/candidates/${cand.candidate_id}/file`)} className="text-xs font-semibold text-pink-300 hover:text-pink-200">Open original file ↗</button>
           </div>
-          <div ref={viewerRef} className="max-h-[420px] overflow-y-auto rounded-xl bg-black/30 p-4 text-[13px] leading-relaxed">
+          <div ref={viewerRef} className="max-h-[420px] overflow-y-auto rounded-xl bg-[#6e3b2a]/[0.06] p-4 text-[13px] leading-relaxed">
             {!detail ? <SkeletonRows n={4} /> : <ResumeViewer lines={detail.parsed.lines ?? []} spans={spans} active={active} />}
           </div>
         </section>

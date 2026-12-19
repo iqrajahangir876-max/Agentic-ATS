@@ -87,7 +87,7 @@ export default function Audit() {
                   {s.groups.map((g: any) => (
                     <div key={g.group} className="mb-1 grid grid-cols-[1fr_70px_40px] items-center gap-2">
                       <span className="truncate text-white/70">{g.group} <span className="text-white/35">n={g.n}</span></span>
-                      <MiniBar value={g.selection_rate * 100} color="#ec4899" />
+                      <MiniBar value={g.selection_rate * 100} color="#f7931e" />
                       <span className="text-right font-mono">{(g.selection_rate * 100).toFixed(0)}%</span>
                     </div>
                   ))}

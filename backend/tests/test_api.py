@@ -175,3 +175,80 @@ def test_dashboard_and_fairness(client, auth):
 def test_retention_requires_admin_and_runs(client, auth):
     r = client.post("/api/v1/audit/retention/run", headers=auth)
     assert r.status_code == 200 and r.json()["deleted"] == 0  # nothing older than retention window
+
+
+def test_checkpoint_resume_continues_from_saved_state(client, auth):
+    """Simulate a crash after RERANK: a run whose checkpoint is at SCORE resumes there, not from PLAN."""
+    import copy
+    import uuid
+
+    from app.agents import runner
+    from app.db import SessionLocal
+    from app.models import RankingRun, TraceStep
+
+    db = SessionLocal()
+    done = db.query(RankingRun).filter(RankingRun.result.isnot(None)).first()
+    cp = copy.deepcopy(done.checkpoint)
+    for k in ("items", "critic", "compliance", "judges_used"):
+        cp.pop(k, None)
+    rid = str(uuid.uuid4())
+    db.add(RankingRun(id=rid, job_id=done.job_id, status="running", state="SCORE",
+                      state_history=["PLAN", "EXTRACT_JD", "RETRIEVE", "RERANK", "SCORE"], checkpoint=cp,
+                      weights=done.weights, filters={}, steps=4))
+    db.commit()
+    db.close()
+    runner.execute(rid)
+    db = SessionLocal()
+    run = db.get(RankingRun, rid)
+    steps = db.query(TraceStep).filter(TraceStep.run_id == rid).all()
+    db.close()
+    assert run.status == "awaiting_human" and run.result["candidates"]
+    assert any("resumed from checkpoint at SCORE" in s.output_summary for s in steps)
+    assert not any(s.state in ("PLAN", "RETRIEVE", "RERANK") for s in steps)  # earlier work not redone
+
+
+def test_llm_sentences_without_evidence_are_dropped():
+    from app.agents.agents import _validate_sentences
+
+    kept, dropped = _validate_sentences(
+        [{"text": "Has Python [E1].", "evidence_ids": ["E1"]},
+         {"text": "Great culture fit.", "evidence_ids": []},
+         {"text": "Knows Rust [E99].", "evidence_ids": ["E99"]}],
+        {"E1", "E2"})
+    assert [k["text"] for k in kept] == ["Has Python."] and dropped == 2
+
+
+def test_llm_failure_falls_back_to_rule_judge(monkeypatch, seeded):
+    from app.agents import agents, llm
+    from app.agents.agents import tool_explain
+    from app.agents.jd_extractor import extract_jd
+    from app.db import SessionLocal
+    from app.models import Candidate
+
+    def boom(*a, **k):
+        raise llm.LLMUnavailable("402 insufficient OpenRouter credits")
+
+    monkeypatch.setattr(llm, "llm_active", lambda: True)
+    monkeypatch.setattr(llm, "chat", boom)
+    db = SessionLocal()
+    cid = db.query(Candidate).first().id
+    db.close()
+    jd = extract_jd("Backend", "Requirements\n- Python")
+    item = {"candidate_id": cid, "final_score": 70, "subscores": {"must_have_skills": 100}, "gaps": [],
+            "evidence": [{"id": "E1", "criterion": "Must-have: Python", "matched": True, "resume_span_text": "Python",
+                          "context": "Python", "page": 1, "char_start": 0, "char_end": 6}]}
+    out = tool_explain([item], jd)
+    exp = out["explanations"][str(cid)]
+    assert exp["judge"] == llm.RULE_JUDGE_ID and "402" in exp["fallback_reason"]
+    assert out["llm_fallbacks"] == 1
+
+
+def test_rate_limiting_returns_429_in_standard_format(client):
+    codes = []
+    for i in range(14):
+        r = client.post("/api/v1/auth/register", json={"email": f"rl{i}@test.local", "password": "secret123"})
+        codes.append(r.status_code)
+        if r.status_code == 429:
+            assert r.json()["error"]["code"] == "rate_limited"
+            break
+    assert 429 in codes

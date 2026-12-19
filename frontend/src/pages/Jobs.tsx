@@ -61,7 +61,7 @@ export default function Jobs() {
               <RequirementsEditor job={sel} />
               <details className="mt-5">
                 <summary className="cursor-pointer text-sm font-semibold text-white/70">Full job description</summary>
-                <pre className="mt-2 whitespace-pre-wrap rounded-xl bg-black/20 p-4 font-sans text-sm text-white/75">{sel.description}</pre>
+                <pre className="mt-2 whitespace-pre-wrap rounded-xl bg-[#6e3b2a]/[0.06] p-4 font-sans text-sm text-white/75">{sel.description}</pre>
               </details>
             </Card>
           )}
@@ -130,7 +130,7 @@ function RequirementsEditor({ job }: { job: Job }) {
   });
 
   return (
-    <div className="mt-5 space-y-4 rounded-2xl border border-white/10 bg-black/15 p-4">
+    <div className="mt-5 space-y-4 rounded-2xl border border-white/10 bg-[#6e3b2a]/[0.06] p-4">
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold">Structured requirements</p>
         <Badge tone={job.structured_edited ? "amber" : "violet"}>{job.structured_edited ? "edited by recruiter" : s.extractor ?? "extracted"}</Badge>

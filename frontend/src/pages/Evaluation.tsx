@@ -6,12 +6,12 @@ import { useToast } from "../components/Toast";
 import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, SkeletonRows, cx } from "../components/ui";
 import { api } from "../lib/api";
 
-const tooltipStyle = { background: "rgba(30,16,48,.95)", border: "1px solid rgba(255,255,255,.15)", borderRadius: 12, color: "#fff" };
+const tooltipStyle = { background: "rgba(255,250,243,.98)", border: "1px solid rgba(59,34,25,.15)", borderRadius: 12, color: "#3b2219" };
 const METRICS = [
-  { key: "ndcg10", label: "nDCG@10", color: "#8b5cf6" },
-  { key: "mrr", label: "MRR", color: "#ec4899" },
-  { key: "recall10", label: "Recall@10", color: "#fb7185" },
-  { key: "recall50", label: "Recall@50", color: "#f59e0b" },
+  { key: "ndcg10", label: "nDCG@10", color: "#7a4330" },
+  { key: "mrr", label: "MRR", color: "#f7931e" },
+  { key: "recall10", label: "Recall@10", color: "#e4572e" },
+  { key: "recall50", label: "Recall@50", color: "#f2b630" },
 ];
 const VARIANT_LABEL: Record<string, string> = { bm25: "BM25", dense: "Dense", hybrid: "Hybrid (RRF)", hybrid_rerank: "Hybrid + rerank", full_system: "Full system (scored)" };
 
@@ -69,10 +69,10 @@ function Results() {
         <div className="h-80">
           <ResponsiveContainer>
             <BarChart data={chart} margin={{ top: 10 }}>
-              <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
-              <XAxis dataKey="variant" stroke="rgba(255,255,255,.55)" fontSize={11} />
-              <YAxis domain={[0.5, 1]} allowDataOverflow stroke="rgba(255,255,255,.5)" fontSize={11} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,.05)" }} />
+              <CartesianGrid stroke="rgba(59,34,25,.06)" vertical={false} />
+              <XAxis dataKey="variant" stroke="rgba(59,34,25,.55)" fontSize={11} />
+              <YAxis domain={[0.5, 1]} allowDataOverflow stroke="rgba(59,34,25,.5)" fontSize={11} />
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(59,34,25,.05)" }} />
               <Legend />
               {METRICS.map((m) => (
                 <Bar key={m.key} dataKey={m.key} name={m.label} fill={m.color} radius={[6, 6, 0, 0]}>

@@ -76,7 +76,7 @@ export default function Settings() {
                 onClick={() => save.mutate({ llm_enabled: !data.llm_enabled })}
                 className={cx("relative h-6 w-11 rounded-full transition", data.llm_enabled ? "bg-gradient-to-r from-violet-500 to-pink-500" : "bg-white/15")}
               >
-                <span className={cx("absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all", data.llm_enabled ? "left-[22px]" : "left-0.5")} />
+                <span className={cx("absolute top-0.5 h-5 w-5 rounded-full bg-[#fffaf3] shadow transition-all", data.llm_enabled ? "left-[22px]" : "left-0.5")} />
               </button>
             </label>
             <div className="flex items-end gap-2">

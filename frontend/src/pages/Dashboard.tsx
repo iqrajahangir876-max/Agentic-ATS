@@ -6,8 +6,8 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { Button, Card, CountUp, EmptyState, ErrorState, PageHeader, Skeleton, fmtDate, stagger } from "../components/ui";
 import { api } from "../lib/api";
 
-const tooltipStyle = { background: "rgba(30,16,48,.95)", border: "1px solid rgba(255,255,255,.15)", borderRadius: 12, color: "#fff" };
-const FUNNEL_COLORS = ["#8b5cf6", "#a855f7", "#ec4899", "#fb7185", "#f59e0b"];
+const tooltipStyle = { background: "rgba(255,250,243,.98)", border: "1px solid rgba(59,34,25,.15)", borderRadius: 12, color: "#3b2219" };
+const FUNNEL_COLORS = ["#7a4330", "#b5651d", "#f7931e", "#e4572e", "#f2b630"];
 
 export default function Dashboard() {
   const { data, isLoading, error, refetch } = useQuery({ queryKey: ["dashboard"], queryFn: () => api("/dashboard"), refetchInterval: 15000 });
@@ -49,14 +49,14 @@ export default function Dashboard() {
                 <BarChart data={data.score_distribution}>
                   <defs>
                     <linearGradient id="barG" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#ec4899" />
-                      <stop offset="100%" stopColor="#8b5cf6" />
+                      <stop offset="0%" stopColor="#f7931e" />
+                      <stop offset="100%" stopColor="#7a4330" />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
-                  <XAxis dataKey="bucket" stroke="rgba(255,255,255,.5)" fontSize={11} />
-                  <YAxis stroke="rgba(255,255,255,.5)" fontSize={11} allowDecimals={false} />
-                  <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,.05)" }} />
+                  <CartesianGrid stroke="rgba(59,34,25,.06)" vertical={false} />
+                  <XAxis dataKey="bucket" stroke="rgba(59,34,25,.5)" fontSize={11} />
+                  <YAxis stroke="rgba(59,34,25,.5)" fontSize={11} allowDecimals={false} />
+                  <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(59,34,25,.05)" }} />
                   <Bar dataKey="count" fill="url(#barG)" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -73,7 +73,7 @@ export default function Dashboard() {
                   <li key={f.stage}>
                     <div className="mb-1 flex justify-between text-xs"><span className="capitalize text-white/70">{f.stage}</span><span className="font-mono">{f.count}</span></div>
                     <div className="h-2.5 overflow-hidden rounded-full bg-white/10">
-                      <motion.div className="h-full rounded-full" style={{ background: f.stage === "rejected" ? "#f43f5e" : FUNNEL_COLORS[i] }} initial={{ width: 0 }} animate={{ width: `${(f.count / max) * 100}%` }} transition={{ duration: 0.8, delay: i * 0.08 }} />
+                      <motion.div className="h-full rounded-full" style={{ background: f.stage === "rejected" ? "#e11d48" : FUNNEL_COLORS[i] }} initial={{ width: 0 }} animate={{ width: `${(f.count / max) * 100}%` }} transition={{ duration: 0.8, delay: i * 0.08 }} />
                     </div>
                   </li>
                 );
@@ -90,12 +90,12 @@ export default function Dashboard() {
             <div className="h-60">
               <ResponsiveContainer>
                 <BarChart data={data.model_latency.map((m: any) => ({ ...m, model: m.model.split("/").pop().slice(0, 18) }))} layout="vertical" margin={{ left: 10 }}>
-                  <CartesianGrid stroke="rgba(255,255,255,.06)" horizontal={false} />
-                  <XAxis type="number" scale="log" domain={[1, "auto"]} allowDataOverflow stroke="rgba(255,255,255,.5)" fontSize={11} />
-                  <YAxis type="category" dataKey="model" width={110} stroke="rgba(255,255,255,.5)" fontSize={10} />
-                  <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,.05)" }} />
-                  <Bar dataKey="p50" fill="#8b5cf6" radius={[0, 6, 6, 0]} />
-                  <Bar dataKey="p95" fill="#ec4899" radius={[0, 6, 6, 0]} />
+                  <CartesianGrid stroke="rgba(59,34,25,.06)" horizontal={false} />
+                  <XAxis type="number" scale="log" domain={[1, "auto"]} allowDataOverflow stroke="rgba(59,34,25,.5)" fontSize={11} />
+                  <YAxis type="category" dataKey="model" width={110} stroke="rgba(59,34,25,.5)" fontSize={10} />
+                  <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(59,34,25,.05)" }} />
+                  <Bar dataKey="p50" fill="#7a4330" radius={[0, 6, 6, 0]} />
+                  <Bar dataKey="p95" fill="#f7931e" radius={[0, 6, 6, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

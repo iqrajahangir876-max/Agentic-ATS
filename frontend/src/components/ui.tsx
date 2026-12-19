@@ -7,13 +7,19 @@ export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
 }
 
-export function Card({ children, className, hover = false, ...rest }: { children: ReactNode; className?: string; hover?: boolean } & React.HTMLAttributes<HTMLDivElement>) {
+export function Card({ children, className, hover = false, onMouseMove, ...rest }: { children: ReactNode; className?: string; hover?: boolean } & React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       {...rest}
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+        onMouseMove?.(e);
+      }}
       className={cx(
-        "glass rounded-2xl p-5 transition-all duration-300",
-        hover && "hover:-translate-y-1 hover:bg-white/[0.09] hover:shadow-[0_18px_50px_-12px_rgba(236,72,153,0.35)]",
+        "glass spotlight rounded-2xl p-5 transition-all duration-300",
+        hover && "hover:-translate-y-1 hover:border-pink-400/40 hover:shadow-[0_22px_50px_-16px_rgba(238,108,27,0.45)]",
         className,
       )}
     >
@@ -23,21 +29,33 @@ export function Card({ children, className, hover = false, ...rest }: { children
 }
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "danger" | "subtle"; loading?: boolean; size?: "sm" | "md" };
-export function Button({ variant = "primary", loading, size = "md", className, children, disabled, ...rest }: BtnProps) {
+export function Button({ variant = "primary", loading, size = "md", className, children, disabled, onClick, ...rest }: BtnProps) {
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number; s: number }[]>([]);
   return (
     <button
       {...rest}
       disabled={disabled || loading}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const s = Math.max(r.width, r.height);
+        const id = Date.now() + Math.random();
+        setRipples((p) => [...p, { id, x: e.clientX - r.left - s / 2, y: e.clientY - r.top - s / 2, s }]);
+        setTimeout(() => setRipples((p) => p.filter((x) => x.id !== id)), 650);
+        onClick?.(e);
+      }}
       className={cx(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50",
+        "relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl font-semibold transition-all duration-200 active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50",
         size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2.5 text-sm",
-        variant === "primary" && "btn-gradient text-white",
-        variant === "ghost" && "border border-white/15 bg-white/5 text-white/90 hover:bg-white/10",
+        variant === "primary" && "btn-gradient",
+        variant === "ghost" && "border border-white/15 bg-white/5 text-white/90 hover:-translate-y-0.5 hover:border-pink-400/50 hover:bg-pink-500/10",
         variant === "subtle" && "text-white/70 hover:bg-white/10 hover:text-white",
-        variant === "danger" && "bg-rose-500/90 text-white shadow-[0_8px_24px_-6px_rgba(244,63,94,.6)] hover:bg-rose-500",
+        variant === "danger" && "on-solid bg-rose-500/90 shadow-[0_8px_24px_-6px_rgba(225,29,72,.5)] hover:bg-rose-500",
         className,
       )}
     >
+      {ripples.map((r) => (
+        <span key={r.id} className="ripple" style={{ left: r.x, top: r.y, width: r.s, height: r.s }} aria-hidden />
+      ))}
       {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
       {children}
     </button>
@@ -89,12 +107,12 @@ export function ScoreRing({ score, size = 52, stroke = 5 }: { score: number; siz
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#8b5cf6" />
-            <stop offset="60%" stopColor="#ec4899" />
-            <stop offset="100%" stopColor="#f59e0b" />
+            <stop offset="0%" stopColor="#7a4330" />
+            <stop offset="60%" stopColor="#f7931e" />
+            <stop offset="100%" stopColor="#f2b630" />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.1)" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(59,34,25,0.1)" strokeWidth={stroke} fill="none" />
         <motion.circle
           cx={size / 2}
           cy={size / 2}

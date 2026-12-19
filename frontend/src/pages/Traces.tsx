@@ -75,8 +75,8 @@ export default function Traces() {
                           <span className="ml-auto text-xs text-white/45">{fmtDate(s.timestamp)}</span>
                         </div>
                         <div className="mt-3 grid gap-2 text-xs md:grid-cols-2">
-                          <p className="rounded-lg bg-black/20 p-2.5"><span className="mb-0.5 block text-[10px] uppercase tracking-wide text-white/40">Input</span>{s.input_summary || "—"}</p>
-                          <p className="rounded-lg bg-black/20 p-2.5"><span className="mb-0.5 block text-[10px] uppercase tracking-wide text-white/40">Output</span>{s.output_summary || "—"}</p>
+                          <p className="rounded-lg bg-[#6e3b2a]/[0.06] p-2.5"><span className="mb-0.5 block text-[10px] uppercase tracking-wide text-white/40">Input</span>{s.input_summary || "—"}</p>
+                          <p className="rounded-lg bg-[#6e3b2a]/[0.06] p-2.5"><span className="mb-0.5 block text-[10px] uppercase tracking-wide text-white/40">Output</span>{s.output_summary || "—"}</p>
                         </div>
                         <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-white/55">
                           <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {s.latency_ms.toFixed(1)} ms</span>
